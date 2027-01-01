@@ -151,7 +151,7 @@ public class PageManager : MonoBehaviour
 
     private async void AdjustingPageToFree(float delayTime)
     {
-        await Task.Delay(TimeSpan.FromSeconds(delayTime));
+        await PageDelay.Wait(delayTime);
         adjustingPage = false;
     }
 
@@ -159,7 +159,7 @@ public class PageManager : MonoBehaviour
         bool changeBeforePageState, bool flushStack, bool showInCostumeLayer, string sortingLayerName)
     {
         float delay = (activePage != null && activePage.delayToActive > 0) ? activePage.delayToActive : RetryDelay;
-        await Task.Delay(TimeSpan.FromSeconds(delay));
+        await PageDelay.Wait(delay);
         if (this == null)
             return;
         ShowPageByName(pageName, saveLast, data, parent, changeBeforePageState, flushStack, showInCostumeLayer,

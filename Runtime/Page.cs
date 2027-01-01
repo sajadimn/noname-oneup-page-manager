@@ -50,13 +50,13 @@ public abstract class Page : MonoBehaviour
             if (this == null || this.gameObject == null)
                 return;
             ResetAnimation();
-            await Task.Delay(TimeSpan.FromSeconds(SetPageEventsDelay));
+            await PageDelay.Wait(SetPageEventsDelay);
             if (this == null || !PageManager.Instance)
                 return;
             if (!isPrefab)
                 PageManager.Instance.AddPage(this);
             SetPageEvents();
-            await Task.Delay(TimeSpan.FromSeconds(SetPagePropertyDelay));
+            await PageDelay.Wait(SetPagePropertyDelay);
             if (this == null)
                 return;
             SetPageProperty();
@@ -186,7 +186,7 @@ public abstract class Page : MonoBehaviour
             if (setupDone != null)
                 await setupDone.Task;
             showWaitingForSetup = false;
-            await Task.Delay(TimeSpan.FromSeconds(delayToActive));
+            await PageDelay.Wait(delayToActive);
             if (this == null || this.gameObject == null)
                 return;
             if (active)
