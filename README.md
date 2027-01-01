@@ -55,3 +55,7 @@ PageManager.Instance.BackToLastPage();
 ✅️ A page with no background: turn off `isBackground`. The `background` field is hidden in the Inspector and the page does not touch it.
 
 ✅️ When back runs with an empty stack, `PageManager.ExitGameStateEvent` is sent through `EventManager`.
+
+## Changelog
+- 1.0.1: pages and popups open on the web. `Task.Delay` never finishes in a web build, so the waits count frames there. Other platforms are unchanged.
+- 1.0.0: first version.
